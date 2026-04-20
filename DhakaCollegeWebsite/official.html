@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a192f">
+    <title>মূল ওয়েবসাইট | ঢাকা কলেজ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .iframe-container {
+            width: 100%;
+            height: calc(100vh - 80px); /* Adjust height to leave space for navbar */
+            margin-top: 80px; /* Space for fixed navbar */
+            background: var(--bg-color);
+            position: relative;
+        }
+        .iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .loading-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            z-index: 1; /* Behind the iframe */
+        }
+    </style>
+</head>
+<body class="theme-aware">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+
+    <!-- Header / Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <h1>ঢাকা কলেজ</h1>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">হোম</a></li>
+                <li><a href="history.html">ইতিহাস</a></li>
+                <li><a href="information.html">তথ্য ও পরিচিতি</a></li>
+                <li><a href="official.html" style="color:var(--secondary)">মূল ওয়েবসাইট</a></li>
+                <li><a href="books.html">ই-বুক ও লাইব্রেরি</a></li>
+                <li><a href="index.html#dashboard">ড্যাশবোর্ড</a></li>
+                <li><a href="index.html#utilities">শিক্ষার্থী জোন</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Embedded Official Website -->
+    <div class="iframe-container">
+        <div class="loading-text"><i class="fas fa-spinner fa-spin"></i> মূল ওয়েবসাইট লোড হচ্ছে...</div>
+        <iframe src="https://dhakacollege.edu.bd/" title="Dhaka College Official Website" style="position: relative; z-index: 2;"></iframe>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

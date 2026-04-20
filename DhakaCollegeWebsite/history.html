@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a192f">
+    <title>ইতিহাস | ঢাকা কলেজ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .timeline { padding: 50px 20px; max-width: 900px; margin: 100px auto 50px; }
+        .timeline-item { position: relative; padding-left: 40px; margin-bottom: 40px; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px;
+            background: var(--secondary); border-radius: 5px;
+        }
+        .timeline-icon {
+            position: absolute; left: -14px; top: 0; background: var(--secondary);
+            color: #000; width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 14px; box-shadow: var(--shadow);
+        }
+        .timeline-content { padding: 20px; }
+        .timeline-content h3 { color: var(--secondary); margin-bottom: 10px; font-size: 1.5rem; }
+    </style>
+</head>
+<body class="theme-aware">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+
+    <!-- Header / Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <h1>ঢাকা কলেজ</h1>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">হোম</a></li>
+                <li><a href="history.html" style="color:var(--secondary)">ইতিহাস</a></li>
+                <li><a href="information.html">তথ্য ও পরিচিতি</a></li>
+                <li><a href="official.html">মূল ওয়েবসাইট</a></li>
+                <li><a href="books.html">ই-বুক ও লাইব্রেরি</a></li>
+                <li><a href="index.html#dashboard">ড্যাশবোর্ড</a></li>
+                <li><a href="index.html#utilities">শিক্ষার্থী জোন</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="timeline">
+        <h2 class="text-center scroll-anim">ঢাকা কলেজের গৌরবময় ইতিহাস</h2>
+        <div class="divider mx-auto"></div>
+        <p class="text-center scroll-anim" style="margin-bottom: 40px; font-size: 1.1rem;">
+            ১৮৪১ সালের ২০শে নভেম্বর প্রতিষ্ঠিত উপমহাদেশের অন্যতম প্রাচীন শিক্ষাপ্রতিষ্ঠান।
+        </p>
+
+        <div class="timeline-item scroll-anim">
+            <div class="timeline-icon"><i class="fas fa-university"></i></div>
+            <div class="timeline-content glass">
+                <h3>১৮৩৫-১৮৪১: প্রতিষ্ঠার পটভূমি</h3>
+                <p>১৮৩৫ সালের ১৫ জুলাই আনুষ্ঠানিকভাবে চালু হয় "ঢাকা ইংলিশ সেমিনারী"। পরবর্তীতে লর্ড অকল্যান্ডের সুপারিশে ১৮৪১ সালের ২০ নভেম্বর এটিকে "ঢাকা সেন্ট্রাল কলেজ" বা ঢাকা কলেজ হিসেবে রূপান্তর করা হয়। কেমব্রিজ বিশ্ববিদ্যালয়ের ছাত্র জে. আয়ারল্যান্ড এর প্রথম প্রিন্সিপাল নিযুক্ত হন।</p>
+            </div>
+        </div>
+
+        <div class="timeline-item scroll-anim delay-1">
+            <div class="timeline-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="timeline-content glass">
+                <h3>১৮৫৭: কলিকাতা বিশ্ববিদ্যালয়ের অধিভুক্তি ও সিপাহী বিদ্রোহ</h3>
+                <p>১৮৫৭ সালে কলিকাতা বিশ্ববিদ্যালয় প্রতিষ্ঠার পর ঢাকা কলেজ এর অধিভুক্ত হয়। সিপাহী বিদ্রোহের সময় এই কলেজের শিক্ষকরাও সশস্ত্র বিপ্লবে জড়িয়ে পড়েন। এই বছরে প্রথমবার ৪ জন ছাত্র স্নাতক (বি.এ) পরীক্ষায় অংশগ্রহণ করে।</p>
+            </div>
+        </div>
+
+        <div class="timeline-item scroll-anim delay-2">
+            <div class="timeline-icon"><i class="fas fa-flask"></i></div>
+            <div class="timeline-content glass">
+                <h3>১৮৭৫: বিজ্ঞান শিক্ষার সূচনা</h3>
+                <p>১৮৭৫ সালে ঢাকা কলেজে প্রথমবারের মতো বিজ্ঞান ক্লাস খোলা হয়। এটি পূর্ব বাংলার তরুণদের জন্য আধুনিক যুগের বিজ্ঞান শিক্ষা গ্রহণের এক নতুন দিগন্ত উন্মোচন করে। এরপর থেকেই ছাত্র ভর্তির হার ব্যাপকভাবে বৃদ্ধি পায়।</p>
+            </div>
+        </div>
+
+        <div class="timeline-item scroll-anim">
+            <div class="timeline-icon"><i class="fas fa-bed"></i></div>
+            <div class="timeline-content glass">
+                <h3>১৯০৪-১৯০৮: প্রথম ছাত্রাবাস ও কার্জন হল</h3>
+                <p>১৯০৪ সালে ঢাকা কলেজের আধুনিক ছাত্রাবাস নির্মাণের সিদ্ধান্ত হয়, যা বর্তমানে ঢাবির ড. মুহম্মদ শহীদুল্লাহ হল। ১৯০৪ সালে লর্ড কার্জন "কার্জন হল" এর ভিত্তিপ্রস্তর স্থাপন করেন যা ১৯১১ সালে ঢাকা কলেজের অংশ হয়।</p>
+            </div>
+        </div>
+
+        <div class="timeline-item scroll-anim delay-1">
+            <div class="timeline-icon"><i class="fas fa-landmark"></i></div>
+            <div class="timeline-content glass">
+                <h3>১৯২১ - বর্তমান: ঢাকা বিশ্ববিদ্যালয়ের সৃষ্টি ও বর্তমান রূপ</h3>
+                <p>ঢাকা কলেজের সোনালী ফসল হিসেবে ১৯২১ সালে প্রতিষ্ঠিত হয় ঢাকা বিশ্ববিদ্যালয়। ১৯৫৫ সালে ঢাকা কলেজ বর্তমান স্থানে (মিরপুর রোড, নিউ মার্কেট) স্থানান্তরিত হয়। বর্তমানে এখানে উচ্চমাধ্যমিক, স্নাতক ও স্নাতকোত্তর পর্যায়ে প্রায় ১৭,২৩১ জন শিক্ষার্থী অধ্যয়নরত।</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p>&copy; ঢাকা কলেজ ইতিহাস আর্কাইভ | Developed Dynamically</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

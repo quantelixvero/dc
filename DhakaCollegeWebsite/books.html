@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a192f">
+    <title>ই-বুক ও লাইব্রেরি | ঢাকা কলেজ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .books-page { padding: 120px 20px 50px; max-width: 1200px; margin: 0 auto; }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .book-item {
+            perspective: 1000px;
+            cursor: none;
+        }
+        .book-cover {
+            width: 100%; height: 320px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 5px 15px 15px 5px;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.2), inset 4px 0 10px rgba(255,255,255,0.2);
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; color: #fff; padding: 20px;
+        }
+        .book-item:hover .book-cover {
+            transform: rotateY(-15deg);
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.3), inset 4px 0 10px rgba(255,255,255,0.2);
+        }
+        .book-cover::before { /* Book Binding edge */
+            content: ''; position: absolute; top: 0; left: 0; width: 15px; height: 100%;
+            background: rgba(255,255,255,0.1); border-radius: 5px 0 0 5px;
+        }
+        .book-cover i { font-size: 3rem; margin-bottom: 15px; color: var(--secondary); }
+        .book-cover h3 { font-size: 1.2rem; margin-bottom: 5px; color: #fff; }
+        .book-cover p { font-size: 0.9rem; opacity: 0.8; }
+        
+        .book-actions {
+            display: flex; justify-content: space-between; margin-top: 15px;
+        }
+        .book-actions button {
+            flex: 1; margin: 0 5px; padding: 8px 0; border: none; border-radius: 5px;
+            background: var(--glass-bg); color: var(--text-main); font-weight: 600;
+            transition: 0.3s; cursor: none; border: 1px solid var(--glass-border);
+        }
+        .theme-night .book-actions button { color: #fff; }
+        .book-actions button:hover { background: var(--secondary); color: #000; }
+        
+        /* Different Cover Colors */
+        .cover-physics { background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%); }
+        .cover-math { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .cover-ict { background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%); }
+        .cover-bangla { background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%); }
+        
+    </style>
+</head>
+<body class="theme-aware">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+
+    <!-- Header / Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <h1>ঢাকা কলেজ</h1>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">হোম</a></li>
+                <li><a href="history.html">ইতিহাস</a></li>
+                <li><a href="information.html">তথ্য ও পরিচিতি</a></li>
+                <li><a href="official.html">মূল ওয়েবসাইট</a></li>
+                <li><a href="books.html" style="color:var(--secondary)">ই-বুক ও লাইব্রেরি</a></li>
+                <li><a href="index.html#dashboard">ড্যাশবোর্ড</a></li>
+                <li><a href="index.html#utilities">শিক্ষার্থী জোন</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="books-page">
+        <h2 class="text-center scroll-anim">ডিজিটাল ই-বুক ও লাইব্রেরি</h2>
+        <div class="divider mx-auto"></div>
+        <p class="text-center scroll-anim">ঢাকা কলেজের শিক্ষার্থীদের জন্য বিনামূল্যের বই এবং লেকচার শিট ভাণ্ডার।</p>
+
+        <div class="books-grid">
+            
+            <div class="book-item scroll-anim">
+                <div class="book-cover cover-physics">
+                    <i class="fas fa-atom"></i>
+                    <h3>উচ্চমাধ্যমিক পদার্থবিজ্ঞান</h3>
+                    <p>১ম ও ২য় পত্র</p>
+                </div>
+                <div class="book-actions">
+                    <button><i class="fas fa-book-open"></i> পড়ুন</button>
+                    <button><i class="fas fa-download"></i> PDF</button>
+                </div>
+            </div>
+
+            <div class="book-item scroll-anim delay-1">
+                <div class="book-cover cover-math">
+                    <i class="fas fa-square-root-alt"></i>
+                    <h3>উচ্চতর গণিত</h3>
+                    <p>ক্যালকুলাস ও ত্রিকোণমিতি</p>
+                </div>
+                <div class="book-actions">
+                    <button><i class="fas fa-book-open"></i> পড়ুন</button>
+                    <button><i class="fas fa-download"></i> PDF</button>
+                </div>
+            </div>
+
+            <div class="book-item scroll-anim delay-2">
+                <div class="book-cover cover-ict">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>তথ্য ও যোগাযোগ প্রযুক্তি</h3>
+                    <p>সি প্রোগ্রামিং ও এইচটিএমএল</p>
+                </div>
+                <div class="book-actions">
+                    <button><i class="fas fa-book-open"></i> পড়ুন</button>
+                    <button><i class="fas fa-download"></i> PDF</button>
+                </div>
+            </div>
+
+            <div class="book-item scroll-anim">
+                <div class="book-cover cover-bangla">
+                    <i class="fas fa-pen-nib"></i>
+                    <h3>বাংলা সাহিত্য পাঠ</h3>
+                    <p>গল্প ও কবিতা সংগ্রহ</p>
+                </div>
+                <div class="book-actions">
+                    <button><i class="fas fa-book-open"></i> পড়ুন</button>
+                    <button><i class="fas fa-download"></i> PDF</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p>&copy; ঢাকা কলেজ ই-লাইব্রেরি | Developed Dynamically</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

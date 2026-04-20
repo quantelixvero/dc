@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a192f">
+    <title>ঢাকা কলেজ | Dhaka College</title>
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lottie Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+    <!-- Confetti Script -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Firebase SDK (Modular) -->
+    <script type="module" src="auth.js"></script>
+</head>
+<body class="theme-aware skeleton-active">
+
+    <!-- Skeleton Overlay (Removed after loading) -->
+    <div id="skeletonOverlay" class="skeleton-overlay">
+        <div class="skeleton-header skeleton-box"></div>
+        <div class="skeleton-hero skeleton-box"></div>
+        <div class="container" style="display:flex; gap:20px; margin-top:20px;">
+            <div class="skeleton-box" style="height:200px; flex:1;"></div>
+            <div class="skeleton-box" style="height:200px; flex:1;"></div>
+            <div class="skeleton-box" style="height:200px; flex:1;"></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+
+    <!-- Command Palette (Ctrl+K) -->
+    <div class="cmd-palette-overlay" id="cmdPalette">
+        <div class="cmd-palette-box">
+            <div class="cmd-header">
+                <i class="fas fa-search"></i>
+                <input type="text" id="cmdInput" placeholder="সার্চ করুন (Physics Dept, HSC Routine)..." onkeyup="handleCmdSearch()">
+                <span class="cmd-esc">ESC</span>
+            </div>
+            <div class="cmd-results" id="cmdResults">
+                <!-- Search results injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Terminal Interface (Dev Mode) -->
+    <div class="dev-terminal" id="devTerminal">
+        <div class="terminal-header" onclick="toggleTerminal()">
+            <span><i class="fas fa-terminal"></i> Developer Mode (Terminal)</span>
+            <i class="fas fa-times"></i>
+        </div>
+        <div class="terminal-body" id="terminalBody">
+            <p>Welcome to Dhaka College OS. Type 'help' to see commands.</p>
+        </div>
+        <div class="terminal-input-line">
+            <span>root@dc:~#</span>
+            <input type="text" id="terminalInput" onkeypress="handleTerminal(event)" autocomplete="off">
+        </div>
+    </div>
+    <button class="dev-btn" onclick="toggleTerminal()" title="Open Terminal"><i class="fas fa-code"></i></button>
+
+    <!-- Header / Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <h1>ঢাকা কলেজ</h1>
+            <p>স্থাপিত: ১৮৪১</p>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">হোম</a></li>
+                <li><a href="history.html">ইতিহাস</a></li>
+                <li><a href="information.html">তথ্য ও পরিচিতি</a></li>
+                <li><a href="official.html">মূল ওয়েবসাইট</a></li>
+                <li><a href="books.html">ই-বুক ও লাইব্রেরি</a></li>
+                <li><a href="index.html#dashboard">ড্যাশবোর্ড</a></li>
+                <li><a href="index.html#utilities">শিক্ষার্থী জোন</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button onclick="toggleCmdPalette()" class="action-btn" title="Cmd+K"><i class="fas fa-keyboard"></i> <small style="font-size:10px;">Ctrl+K</small></button>
+                <div class="auth-container" id="authContainer">
+                    <button class="login-btn" id="loginBtn" onclick="mockGoogleLogin()"><i class="fab fa-google"></i> লগইন</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section (Parallax & SVG Draw) -->
+    <section id="home" class="hero parallax-section">
+        <div class="hero-bg parallax-bg" style="background-image: url('dhaka_college_hero_1776633063251.png');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <!-- SVG Path Animation -->
+            <svg class="svg-anim" viewBox="0 0 100 100" width="120" height="120">
+                <path class="draw-path" d="M10 50 L50 20 L90 50 L50 80 Z M50 20 L50 80 M10 50 L90 50" stroke="#d4af37" stroke-width="2" fill="none"/>
+            </svg>
+            <h1 class="animate-up">বাংলাদেশের প্রাচীনতম ও ঐতিহ্যবাহী শিক্ষাপ্রতিষ্ঠান</h1>
+            <p class="animate-up delay-1">বিদ্যা, জ্ঞান ও শৃঙ্খলার এক অনন্য পাদপীঠ</p>
+            <a href="#dashboard" class="btn animate-up delay-2">সাফল্য দেখুন <i class="fas fa-chart-line"></i></a>
+        </div>
+    </section>
+
+    <!-- Data Visualization Dashboard -->
+    <section id="dashboard" class="section dashboard bg-light">
+        <div class="container">
+            <h2 class="text-center scroll-anim">সাফল্যের ড্যাশবোর্ড</h2>
+            <div class="divider mx-auto"></div>
+            <p class="text-center subtitle scroll-anim">বিগত ৫ বছরের বিশ্ববিদ্যালয় ভর্তি পরীক্ষার পরিসংখ্যান (চান্স পাওয়ার হার)</p>
+            
+            <div class="chart-container glass scroll-anim">
+                <canvas id="successChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resource Library & Peer Review -->
+    <section id="resources" class="section resources">
+        <div class="container">
+            <h2 class="text-center scroll-anim">রিসোর্স লাইব্রেরি (Open Source)</h2>
+            <div class="divider mx-auto"></div>
+            
+            <div class="grid-3">
+                <div class="resource-card glass scroll-anim">
+                    <div class="r-icon"><i class="fas fa-file-pdf"></i></div>
+                    <h3>Physics 1st Paper Notes</h3>
+                    <p>By: Adib Hasan (HSC '26)</p>
+                    <div class="peer-review">
+                        <button class="upvote" onclick="this.innerHTML='<i class=\\\'fas fa-arrow-up\\\'></i> 143'"><i class="fas fa-arrow-up"></i> 142</button>
+                        <button class="downvote"><i class="fas fa-arrow-down"></i></button>
+                        <span class="rating-badge">Top Rated</span>
+                    </div>
+                </div>
+                <div class="resource-card glass scroll-anim delay-1">
+                    <div class="r-icon"><i class="fas fa-file-word"></i></div>
+                    <h3>Higher Math Calculus Sheet</h3>
+                    <p>By: Riad (HSC '25)</p>
+                    <div class="peer-review">
+                        <button class="upvote" onclick="this.innerHTML='<i class=\\\'fas fa-arrow-up\\\'></i> 89'"><i class="fas fa-arrow-up"></i> 88</button>
+                        <button class="downvote"><i class="fas fa-arrow-down"></i></button>
+                    </div>
+                </div>
+                <div class="resource-card glass scroll-anim delay-2">
+                    <div class="r-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>ICT HTML & CSS Guide</h3>
+                    <p>By: Science Club</p>
+                    <div class="peer-review">
+                        <button class="upvote" onclick="this.innerHTML='<i class=\\\'fas fa-arrow-up\\\'></i> 205'"><i class="fas fa-arrow-up"></i> 204</button>
+                        <button class="downvote"><i class="fas fa-arrow-down"></i></button>
+                        <span class="rating-badge">Trending</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Notice Board -->
+    <section id="notices" class="section">
+        <div class="container">
+            <h2 class="text-center scroll-anim">ভার্চুয়াল নোটিশ বোর্ড</h2>
+            <div class="divider mx-auto"></div>
+            <p class="text-center scroll-anim mb-2">যেকোনো নোটিশ মাউস দিয়ে ধরে সরাতে পারবেন!</p>
+            
+            <div class="corkboard scroll-anim glass" id="corkboard">
+                <div class="sticky-note" id="note1" style="top: 20px; left: 30px; background: #ffeb3b;">
+                    <div class="pin"></div>
+                    <h4>ভর্তি বিজ্ঞপ্তি</h4>
+                    <p>একাদশ শ্রেণির ভর্তির সময়সীমা আগামী ২০ তারিখ পর্যন্ত বাড়ানো হয়েছে।</p>
+                </div>
+                <div class="sticky-note" id="note2" style="top: 50px; left: 250px; background: #81c784;">
+                    <div class="pin"></div>
+                    <h4>ছুটির নোটিশ</h4>
+                    <p>আসন্ন ঈদ-উল-ফিতর উপলক্ষ্যে আগামী ১০ দিন সকল ক্লাস বন্ধ থাকবে।</p>
+                </div>
+                <div class="sticky-note" id="note3" style="top: 180px; left: 80px; background: #64b5f6;">
+                    <div class="pin"></div>
+                    <h4>বিজ্ঞান মেলা</h4>
+                    <p>ঢাকা কলেজ সায়েন্স ক্লাবের আয়োজনে আগামী সপ্তাহে অনুষ্ঠিত হবে বার্ষিক বিজ্ঞান মেলা।</p>
+                </div>
+                <div class="sticky-note" id="note4" style="top: 200px; left: 320px; background: #ff8a65;">
+                    <div class="pin"></div>
+                    <h4>রুটিন প্রকাশ</h4>
+                    <p>অনার্স ১ম বর্ষের নতুন রুটিন ওয়েবসাইটে প্রকাশ করা হয়েছে। ড্যাশবোর্ড চেক করুন।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Utilities -->
+    <section id="utilities" class="section utilities bg-light">
+        <div class="container">
+            <h2 class="text-center scroll-anim">শিক্ষার্থী জোন</h2>
+            <div class="divider mx-auto"></div>
+            
+            <div class="utility-grid">
+                <!-- GPA Calculator -->
+                <div class="utility-card glass scroll-anim">
+                    <h3><i class="fas fa-calculator"></i> ভর্তি পয়েন্ট ক্যালকুলেটর</h3>
+                    <input type="number" id="sscGpa" placeholder="SSC GPA (e.g. 5.00)" step="0.01" max="5.0" class="form-control mb-2">
+                    <input type="number" id="hscGpa" placeholder="HSC GPA (e.g. 5.00)" step="0.01" max="5.0" class="form-control mb-2">
+                    <button onclick="calculateAdmission()" class="btn-small w-100">হিসাব করুন</button>
+                    <p id="calcResult" class="mt-2 font-weight-bold text-secondary"></p>
+                </div>
+                <!-- Routine -->
+                <div class="utility-card glass scroll-anim delay-1">
+                    <h3><i class="fas fa-calendar-alt"></i> ক্লাস রুটিন</h3>
+                    <select id="routineSelect" class="form-control mb-2" onchange="showRoutine()">
+                        <option value="">দিন ও বর্ষ নির্বাচন করুন</option>
+                        <option value="honours1">অনার্স ১ম বর্ষ (রবিবার)</option>
+                    </select>
+                    <div id="routineDisplay" class="routine-box">
+                        <p class="text-muted">সিলেক্ট করুন</p>
+                    </div>
+                </div>
+                <!-- Bus -->
+                <div class="utility-card glass scroll-anim delay-2">
+                    <h3><i class="fas fa-bus"></i> বাস সময়সূচী</h3>
+                    <table class="data-table">
+                        <tr><th>রুট</th><th>সময়</th></tr>
+                        <tr><td>সাভার -> ঢাকা কলেজ</td><td>৬:৩০ AM</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Feed -->
+    <section id="social" class="section bg-light">
+        <div class="container">
+            <h2 class="text-center scroll-anim">সোশ্যাল মিডিয়া আপডেট</h2>
+            <div class="divider mx-auto"></div>
+            <div class="social-container scroll-anim glass" style="max-width: 500px; margin: 0 auto; padding: 20px; text-align: center;">
+                <p class="mb-2">ঢাকা কলেজের অফিশিয়াল ফেসবুক পেজের সর্বশেষ আপডেটগুলো পড়ুন এখান থেকেই!</p>
+                <!-- Facebook Page iframe -->
+                <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FDhakaCollegeFreaks&tabs=timeline&width=340&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId" width="340" height="500" style="border:none;overflow:hidden; border-radius: 10px; max-width: 100%;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <h2>ঢাকা কলেজ</h2>
+            <p>&copy; Command Palette, Chart.js, Terminal & Skeleton UI Powered.</p>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot UI -->
+    <div id="chatbot-container" class="chatbot-container">
+        <div class="chatbot-header">
+            <div class="bot-info">
+                <i class="fas fa-robot"></i>
+                <div>
+                    <h4>Dhaka College AI</h4>
+                    <small>Powered by Gemini</small>
+                </div>
+            </div>
+            <button onclick="toggleChatbot()" class="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="chatbot-messages" class="chatbot-messages">
+            <div class="message bot-msg">
+                হ্যালো! আমি ঢাকা কলেজের অফিশিয়াল AI অ্যাসিস্ট্যান্ট। ঢাকা কলেজ সম্পর্কে আপনার যেকোনো প্রশ্ন করতে পারেন। 
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <button id="voiceBtn" class="voice-btn" onclick="startVoiceRecognition()" title="Voice Typing"><i class="fas fa-microphone"></i></button>
+            <input type="text" id="chatInput" placeholder="আপনার প্রশ্ন লিখুন..." onkeypress="handleChatEnter(event)">
+            <button onclick="sendChatMessage()" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button id="chatbot-toggle" class="chatbot-toggle-btn" onclick="toggleChatbot()">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
